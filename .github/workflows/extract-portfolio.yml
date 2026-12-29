@@ -1,0 +1,26 @@
+name: Extract portfolio
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  extract:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip package into repo root
+        run: |
+          cp -a .nojekyll /tmp/.nojekyll.keep 2>/dev/null || true
+          cp -a README.md /tmp/README.md.keep 2>/dev/null || true
+          unzip -o miftah-portfolio-cloudflare-pages.zip
+          rm -f miftah-portfolio-cloudflare-pages.zip
+          rm -rf .github
+          cp -a /tmp/.nojekyll.keep .nojekyll 2>/dev/null || true
+          cp -a /tmp/README.md.keep README.md 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy portfolio v5"
+          git push
