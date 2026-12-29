@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en" class="basic">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Miftah Nurul Khoiri, AI Automation Engineer. Explore my work with n8n workflows, document-based RAG chatbots and web dashboards.">
+  <title>Miftah Nurul Khoiri — AI Automation Engineer</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Miftah Nurul Khoiri | AI Automation Engineer">
+  <meta property="og:description" content="Explore my AI automation projects, document-based chatbots and research on answer quality.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css?v=4">
+  <script defer src="assets/vendor/gsap.min.js"></script>
+  <script defer src="assets/vendor/CustomEase.min.js"></script>
+  <script defer src="assets/vendor/SplitText.min.js"></script>
+  <script defer src="motion.js?v=4"></script>
+</head>
+<body>
+  <svg width="0" height="0" class="symbols" aria-hidden="true">
+    <filter id="python-teal" color-interpolation-filters="sRGB">
+      <feFlood flood-color="#00859b"/>
+      <feComposite in2="SourceAlpha" operator="in"/>
+    </filter>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M4 20 20 4M5 4h15v15" fill="none" stroke="currentColor" stroke-width="1.45"/>
+    </symbol>
+  </svg>
+  <main>
+    <section class="stage" id="intro" aria-label="Introduction" tabindex="-1">
+      <div class="backdrop" aria-hidden="true"></div>
+      <div class="opening">
+        <div class="subject">
+          <div class="portrait">
+            <div class="profile-photo" aria-hidden="true"></div>
+            <div class="intro-photo">
+              <img src="assets/clean.webp" alt="" fetchpriority="high" draggable="false">
+              <picture>
+                <source media="(orientation: portrait)" srcset="assets/clean.webp">
+                <img class="original" src="assets/original.webp" alt="Miftah Nurul Khoiri on the phone" fetchpriority="high" draggable="false">
+              </picture>
+            </div>
+          </div>
+          <div class="shade" aria-hidden="true"></div>
+          <header class="identity">
+            <p class="mask"><span>Hello, my name is</span></p>
+            <h1 class="mask"><span>Miftah Nurul Khoiri</span></h1>
+            <p class="mask role"><span>AI Automation <br>Engineer</span></p>
+          </header>
+        </div>
+
+        <button class="open" type="button" aria-label="Swipe left or click to explore my profile" aria-controls="profile" aria-expanded="false">
+          <span class="ring" aria-hidden="true">
+            <svg viewBox="0 0 32 20"><path d="M30 10H2m8-8-8 8 8 8"/></svg>
+          </span>
+          <span>Swipe left</span>
+        </button>
+
+        <nav class="contacts home-links" aria-label="Contact">
+          <a href="https://www.linkedin.com/in/miftahnurul/" target="_blank" rel="noopener noreferrer">
+            <img src="assets/icons/linkedin.svg" alt="">LinkedIn<span>/miftahnurul</span>
+          </a>
+          <a href="mailto:miftahnurul1@gmail.com">
+            <img src="assets/icons/mail.svg" alt="">Email<span>/miftahnurul1@gmail.com</span>
+          </a>
+          <a href="https://wa.me/6285641241646" target="_blank" rel="noopener noreferrer">
+            <img src="assets/icons/whatsapp.svg" alt="">WhatsApp<span>0856 4124 1646</span>
+          </a>
+        </nav>
+        <a class="scroll-cue" href="#profile" aria-label="Explore my profile">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+        </a>
+      </div>
+
+      <button class="back" type="button" aria-label="Swipe right or click to return to the introduction" aria-controls="profile" inert>
+        <span class="ring" aria-hidden="true">
+          <svg viewBox="0 0 32 20"><path d="M2 10h28m-8-8 8 8-8 8"/></svg>
+        </span>
+        <span>Swipe right</span>
+      </button>
+
+      <article id="profile" aria-label="Professional profile" tabindex="-1">
+        <div class="profile-surface"></div>
+        <div class="content">
+          <section>
+            <h2 class="mask"><span>Skills</span></h2>
+            <p class="category">AI &amp; Automation</p>
+            <ul class="tools" aria-label="Technologies">
+              <li><img src="assets/icons/python.svg" alt="Python" title="Python"><span>Python</span></li>
+              <li><img src="assets/icons/supabase-icon.svg" alt="Supabase" title="Supabase"><span>Supabase</span></li>
+              <li><img src="assets/icons/postgresql.svg" alt="PostgreSQL" title="PostgreSQL"><span>PostgreSQL</span></li>
+              <li><img src="assets/icons/cohere.svg" alt="Cohere" title="Cohere"><span>Cohere</span></li>
+              <li><img src="assets/icons/nodejs-icon.svg" alt="Node.js" title="Node.js"><span>Node.js</span></li>
+              <li><img src="assets/icons/react.svg" alt="React" title="React"><span>React</span></li>
+              <li><img src="assets/icons/apps-script.svg" alt="Google Apps Script" title="Google Apps Script"><span>Apps Script</span></li>
+              <li><img src="assets/icons/github.svg" alt="GitHub" title="GitHub"><span>GitHub</span></li>
+            </ul>
+          </section>
+          <section class="workspace" aria-labelledby="workspace-title">
+            <h2 class="mask" id="workspace-title"><span>Workspace</span></h2>
+            <div class="workspace-group">
+              <p id="development-tools">AI tools</p>
+              <ul aria-labelledby="development-tools">
+                <li><img src="assets/icons/claude-icon.svg" alt="">Claude</li>
+                <li><img src="assets/icons/codex.svg" alt="">Codex</li>
+                <li><img src="assets/icons/muse.svg" alt="">Muse</li>
+                <li><img src="assets/icons/meta-icon.svg" alt="">Meta</li>
+              </ul>
+            </div>
+            <div class="workspace-group creative">
+              <p id="creative-tools">Design</p>
+              <ul aria-labelledby="creative-tools">
+                <li><img src="assets/icons/canva.svg" alt="">Canva</li>
+                <li><img src="assets/icons/adobe-photoshop.svg" alt="">Photoshop</li>
+                <li><img src="assets/icons/figma.svg" alt="">Figma</li>
+                <li><img class="capcut" src="assets/icons/capcut.svg" alt="">CapCut</li>
+              </ul>
+            </div>
+          </section>
+          <section class="about">
+            <h2 class="mask"><span>About</span></h2>
+            <p>Building AI automation that turns ideas into real-world solutions.</p>
+          </section>
+          <div class="details">
+            <div>
+              <section>
+                <h3>Education</h3>
+                <p><strong>Asia Cyber University</strong></p>
+                <p>Informatics — Data Science</p>
+                <p>2022–Present</p>
+              </section>
+              <section class="languages">
+                <h3>Languages</h3>
+                <p>Indonesian — Native <span>·</span> English — Professional</p>
+              </section>
+            </div>
+            <section class="work">
+              <h3>Work Experience</h3>
+              <p>2026–Present · IT Staff, Workflow Automation</p>
+              <p>2025–2026 · IT Intern, Ministry of Agriculture</p>
+              <p>2023–2024 · Customer Support Specialist</p>
+            </section>
+          </div>
+          <nav class="contacts profile-links" aria-label="Contact">
+            <a href="https://github.com/miftahnurul" target="_blank" rel="noopener noreferrer">
+              <img src="assets/icons/github.svg" alt="">GitHub<span>/miftahnurul</span>
+            </a>
+          </nav>
+          <a class="profile-next" href="#projects">Selected Work <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </article>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-heading" tabindex="-1">
+      <div class="projects">
+        <header>
+          <h2 class="mask" id="projects-heading"><span>Selected</span> <span>Work</span></h2>
+          <button class="next-project" type="button" aria-label="Next project" aria-controls="project-list">
+            <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+        </header>
+        <div class="project-list" id="project-list">
+          <article class="project">
+            <h3>
+              <a class="project-link" href="https://github.com/miftahnurul/mouse-workspace" target="_blank" rel="noopener noreferrer">
+                <span class="art-frame"><img loading="lazy" decoding="async" class="art" src="assets/comparison.png" alt=""></span>
+                <span class="project-title">Mouse Workspace<svg aria-hidden="true"><use href="#arrow"/></svg></span>
+              </a>
+            </h3>
+            <p>Send one prompt to up to three AI profiles and compare their answers side by side.</p>
+            <div class="stack" role="group" aria-label="Built with">
+              <img src="assets/icons/python.svg" alt="Python">
+              <img src="assets/icons/javascript.svg" alt="JavaScript">
+              <img src="assets/icons/html5.svg" alt="HTML5">
+              <img src="assets/icons/css3.svg" alt="CSS3">
+              <img src="assets/icons/microsoft-windows-icon.svg" alt="Windows">
+            </div>
+            <p hidden>I built this Windows app to compare responses without switching browser tabs. Each profile has its own session. You can retry a single response and export your picks to Markdown. The demo uses simulated answers, and Muse automation is experimental.</p>
+          </article>
+          <article class="project">
+            <h3>
+              <a class="project-link" href="https://github.com/miftahnurul/webapp-jurnal-trading" target="_blank" rel="noopener noreferrer">
+                <span class="art-frame"><img loading="lazy" decoding="async" class="art" src="assets/dashboard.png" alt=""></span>
+                <span class="project-title">Jurnal Trading<svg aria-hidden="true"><use href="#arrow"/></svg></span>
+              </a>
+            </h3>
+            <p>Record trades and review each day’s profit, loss and trading decisions on a monthly calendar.</p>
+            <div class="stack" role="group" aria-label="Built with">
+              <img src="assets/icons/python.svg" alt="Python">
+              <img src="assets/icons/javascript.svg" alt="JavaScript">
+              <img src="assets/icons/html5.svg" alt="HTML5">
+              <img src="assets/icons/css3.svg" alt="CSS3">
+              <img src="assets/icons/sqlite.svg" alt="SQLite">
+            </div>
+            <p hidden>I built a local journal that pairs each position with notes about why I entered or exited a trade. The dashboard calculates the monthly balance and win rate. A local Python server stores entries in SQLite and supports JSON exports.</p>
+          </article>
+          <article class="project">
+            <h3>
+              <a class="project-link" href="https://github.com/miftahnurul/n8n-public-service-rag-chatbot" target="_blank" rel="noopener noreferrer">
+                <span class="art-frame"><img loading="lazy" decoding="async" class="art workflow" src="assets/public-service-rag.jpg" alt=""></span>
+                <span class="project-title">Public Service RAG Chatbot<svg aria-hidden="true"><use href="#arrow"/></svg></span>
+              </a>
+            </h3>
+            <p>Answer public service questions on Messenger using information from uploaded documents.</p>
+            <div class="stack" role="group" aria-label="Built with">
+              <img src="assets/icons/n8n.svg" alt="n8n">
+              <img src="assets/icons/gemini-ai.svg" alt="Google Gemini">
+              <img src="assets/icons/supabase-icon.svg" alt="Supabase">
+              <img src="assets/icons/cohere.svg" alt="Cohere">
+              <img src="assets/icons/postgresql.svg" alt="PostgreSQL">
+              <img src="assets/icons/messenger.svg" alt="Meta Messenger">
+            </div>
+            <p hidden>I built an n8n workflow that searches Supabase for relevant passages and reranks them with Cohere. The AI agent uses these passages to draft its reply. PostgreSQL keeps a separate conversation history for each sender.</p>
+          </article>
+          <article class="project race-tech">
+            <h3>
+              <a class="project-link" href="assets/race-tech.webp" target="_blank" rel="noopener noreferrer">
+                <span class="art-frame"><img loading="lazy" decoding="async" class="art" src="assets/race-tech.webp" alt=""></span>
+                <span class="project-title">Race Tech<svg aria-hidden="true"><use href="#arrow"/></svg></span>
+              </a>
+            </h3>
+            <p>Explore AC and generator rentals, estimate power needs and request a quote.</p>
+            <div class="stack" role="group" aria-label="Built with">
+              <img src="assets/icons/html5.svg" alt="HTML5">
+              <img src="assets/icons/css3.svg" alt="CSS3">
+              <img src="assets/icons/javascript.svg" alt="JavaScript">
+            </div>
+            <p hidden>I built this website for Race Tech, Berkah Multitech Indonesia. Visitors can explore HVAC projects and rental options for events, offices and industrial sites. The homepage puts the power calculator and quote request side by side.</p>
+          </article>
+        </div>
+        <div class="project-dots" role="group" aria-label="Choose a project"></div>
+        <span class="screen-reader" role="status"></span>
+      </div>
+    </section>
+
+    <section id="research" aria-labelledby="research-heading">
+      <div class="research">
+        <div class="art-frame"><div class="art lens"></div></div>
+        <article>
+          <h2 class="mask" id="research-heading"><span>Research</span></h2>
+          <h3>How closely do AI answers match their sources?</h3>
+          <p>I study how well chatbots answer questions about documents. I use BERTScore to compare an answer with a reference response, then check the original passages for claims the text doesn’t support.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-contact">
+      <h2 class="mask"><span>Let’s work together.</span></h2>
+      <nav aria-label="Contact directly">
+        <a class="email" href="mailto:miftahnurul1@gmail.com">
+          <img src="assets/icons/mail.svg" alt="Email">miftahnurul1@gmail.com <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a class="email" href="https://wa.me/6285641241646" target="_blank" rel="noopener noreferrer">
+          <img src="assets/icons/whatsapp.svg" alt="WhatsApp">0856 4124 1646 <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <nav aria-label="Social links">
+        <a href="https://www.linkedin.com/in/miftahnurul/" target="_blank" rel="noopener noreferrer">
+          <img src="assets/icons/linkedin.svg" alt="">LinkedIn<span>/miftahnurul</span>
+        </a>
+        <a href="https://github.com/miftahnurul" target="_blank" rel="noopener noreferrer">
+          <img src="assets/icons/github.svg" alt="">GitHub<span>/miftahnurul</span>
+        </a>
+      </nav>
+      <a href="#intro" class="back-to-top">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+
+  <dialog id="project-detail" aria-labelledby="detail-title">
+    <div class="detail-controls">
+      <button type="button" aria-label="Close project details" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+    <a class="detail-image" target="_blank" rel="noopener noreferrer" title="Open full-size image"><img alt=""></a>
+    <div class="detail-body">
+      <h2 id="detail-title"></h2>
+      <p></p>
+      <p></p>
+      <a class="email" target="_blank" rel="noopener noreferrer"><span></span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </dialog>
+</body>
+</html>
