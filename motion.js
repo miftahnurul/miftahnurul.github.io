@@ -18,7 +18,6 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const mobile = matchMedia("(orientation: portrait)");
 const opening = stage.querySelector(".opening");
 const smallLandscape = matchMedia("(orientation: landscape) and (max-width: 960px), (orientation: landscape) and (max-height: 530px)");
-const travelEase = CustomEase.create("travel", "0.32,0.04,0.21,1");
 const revealEase = CustomEase.create("reveal", "0.2,0.75,0.25,1");
 
 for (const link of homeLinks.querySelectorAll('a[href^="https://www.linkedin.com/"], a[href^="mailto:"]')) {
@@ -27,6 +26,8 @@ for (const link of homeLinks.querySelectorAll('a[href^="https://www.linkedin.com
 
 let expanded = false;
 let drag = null;
+// Photo, panel and typography share one reversible playhead.
+const swipe = { position: 0, velocity: 0 };
 let movement;
 let reveal;
 let animationContext;
@@ -60,11 +61,7 @@ function setAccessibleScene(showProfile) {
 }
 
 function createScene() {
-  const position = movement?.progress() ?? 0;
-  const detail = reveal?.progress() ?? 0;
   const scrolling = panel.scrollTop;
-  const playing = movement && (gsap.isTweening(movement) || gsap.isTweening(reveal));
-  gsap.killTweensOf([movement, reveal].filter(Boolean));
   animationContext?.revert();
   paragraph?.revert();
   const width = stage.clientWidth;
@@ -132,6 +129,9 @@ function createScene() {
       .to(homeLinks, { opacity: 0, x: -24, duration: .28 }, 0)
       .to(backButton, { opacity: 1, duration: .28 }, .62);
 
+    if (compact || smallLandscape.matches) {
+      movement.to(scrollCue, { autoAlpha: 0, duration: .28, ease: "sine.inOut" }, 0);
+    }
     if (compact) {
       movement.to(".original", { opacity: .88, duration: .42, ease: "sine.inOut" }, .1)
         .to(".original", { opacity: .59, duration: .38, ease: "sine.inOut" }, .52)
@@ -143,7 +143,7 @@ function createScene() {
     }
 
     const heading = { yPercent: 100, opacity: 0, duration: .35 };
-    if (!compact) heading.filter = "blur(5px)";
+    heading.ease = "sine.inOut";
     const lift = { y: 12, opacity: 0, duration: .28 };
     reveal = gsap.timeline({ paused: true, defaults: { ease: revealEase } })
       .from(".content > section:first-child h2 span", heading, .3)
@@ -163,45 +163,70 @@ function createScene() {
         .from(section.querySelectorAll("p"), { ...lift, duration: .22, stagger: .04 }, start + .1);
     });
     reveal.from(".profile-links a", { ...lift, duration: .22, stagger: .04 }, 1.2);
-    movement.progress(position);
-    reveal.progress(detail);
+    renderSwipe();
   }, stage);
   panel.scrollTop = scrolling;
   updateCover();
-  if (!drag && (playing || (position > 0 && position < 1) || (detail > 0 && detail < 1))) {
-    settle(expanded);
-  }
 }
 
-function settle(showProfile, keyboard = false, velocity = 0) {
+function renderSwipe() {
+  const p = swipe.position;
+  movement.progress(p);
+  // Let the portrait lead slightly, following the same path in reverse.
+  reveal.progress(p * (.68 + .32 * p));
+}
+
+// Sample input once per display frame. A critically damped response smooths
+// uneven pointer events without introducing overshoot or a queue of tweens.
+function followPointer(_, elapsed) {
+  if (!drag?.active) return;
+  const dt = Math.min(elapsed, 34) / 1000;
+  const rate = 38;
+  const gap = swipe.position - drag.position;
+  const coefficient = swipe.velocity + rate * gap;
+  const decay = Math.exp(-rate * dt);
+  // Bound the distance covered in a single frame after a sparse input event.
+  const next = drag.position + (gap + coefficient * dt) * decay;
+  const limit = 4.5 * dt;
+  const step = gsap.utils.clamp(-limit, limit, next - swipe.position);
+  swipe.velocity = gsap.utils.clamp(-4.5, 4.5, (swipe.velocity - rate * coefficient * dt) * decay);
+  swipe.position = gsap.utils.clamp(0, 1, swipe.position + step);
+  renderSwipe();
+}
+
+function settle(showProfile, keyboard = false) {
   if (!movement) createScene();
-  const target = Number(showProfile);
-  const distance = Math.abs(target - movement.progress());
-  const remaining = Math.abs(target - reveal.progress());
+  gsap.ticker.remove(followPointer);
+  gsap.killTweensOf(swipe);
   setAccessibleScene(showProfile);
   if (keyboard) (showProfile ? panel : openButton).focus({ preventScroll: true });
-  const instant = reduced.matches;
-  const duration = instant ? 0 : (mobile.matches ? .72 : .88) * Math.sqrt(distance);
-  // Match the speed of the finger at release and finish at rest. Limiting
-  // the starting slope keeps the curve monotone, even after a fast flick.
-  const slope = distance ? gsap.utils.clamp(0, 3,
-    (showProfile ? velocity : -velocity) * duration * 1000 / (stage.clientWidth * .62 * distance)
-  ) : 0;
+
+  const target = Number(showProfile);
+  const delta = target - swipe.position;
+  const distance = Math.abs(delta);
+  const finish = () => {
+    swipe.position = target;
+    swipe.velocity = 0;
+    renderSwipe();
+    if (!expanded) panel.scrollTop = 0;
+  };
+  if (reduced.matches || distance < .0001) return finish();
+
+  // Match the rendered velocity at handoff. Shorten a fast flick so the
+  // cubic can decelerate to a standstill without bouncing past the endpoint.
+  const speed = Math.max(0, Math.sign(delta) * swipe.velocity);
+  const base = mobile.matches ? .82 : .94;
+  const duration = Math.min(base * Math.sqrt(distance), speed ? 2.65 * distance / speed : base);
+  const slope = speed * duration / distance;
   const glide = t => t * t * (3 - 2 * t) + slope * t * (1 - t) ** 2;
-  gsap.to(movement, {
-    progress: target,
-    duration,
-    ease: slope ? glide : travelEase,
-    overwrite: true,
-    onComplete: () => {
-      if (!expanded) panel.scrollTop = 0;
-    }
-  });
-  gsap.to(reveal, {
-    progress: target,
-    duration: instant ? 0 : (mobile.matches ? (showProfile ? 1 : .66) : (showProfile ? 1.24 : .8)) * remaining,
-    ease: "none",
-    overwrite: true
+  gsap.to(swipe, {
+    position: target, duration, ease: glide,
+    onUpdate() {
+      const t = this.progress();
+      swipe.velocity = delta / duration * (1 - t) * (6 * t + slope * (1 - 3 * t));
+      renderSwipe();
+    },
+    onComplete: finish
   });
 }
 
@@ -334,7 +359,7 @@ stage.addEventListener("pointerdown", event => {
   if (!movement) createScene();
   // Let mouse users select text. Touch users can swipe across the text too.
   if (event.pointerType === "mouse" && event.target.closest("p, h1, h2, h3")) return;
-  drag = { id: event.pointerId, x: event.clientX, y: event.clientY, width: stage.clientWidth, active: false };
+  drag = { id: event.pointerId, x: event.clientX, y: event.clientY, width: stage.clientWidth, time: event.timeStamp, active: false };
 });
 stage.addEventListener("dragstart", event => {
   if (event.target.closest(".tools")) event.preventDefault();
@@ -360,23 +385,19 @@ window.addEventListener("pointermove", event => {
     }
     stage.setPointerCapture(drag.id);
     stage.classList.add("dragging");
-    gsap.killTweensOf([movement, reveal]);
+    gsap.killTweensOf(swipe);
     drag.active = true;
-    drag.start = movement.progress();
-    drag.detail = reveal.progress();
+    drag.start = swipe.position;
     drag.last = drag.x;
-    drag.time = event.timeStamp;
+    drag.position = drag.start;
+    if (!reduced.matches) gsap.ticker.add(followPointer);
   }
-  const delta = dx / (drag.width * .62);
+  const delta = Math.sign(dx) * Math.max(0, Math.abs(dx) - 7) / (drag.width * .68);
   const speed = (drag.last - event.clientX) / Math.max(8, event.timeStamp - drag.time);
   drag.velocity = drag.velocity == null ? speed : drag.velocity * .55 + speed * .45;
   drag.last = event.clientX;
   drag.time = event.timeStamp;
   drag.position = gsap.utils.clamp(0, 1, drag.start + delta);
-  if (!reduced.matches) {
-    movement.progress(drag.position);
-    reveal.progress(gsap.utils.clamp(0, 1, drag.detail + delta));
-  }
 });
 
 function finishDrag(event) {
@@ -385,7 +406,7 @@ function finishDrag(event) {
     stage.classList.remove("dragging");
     const velocity = event.timeStamp - drag.time < 100 ? drag.velocity : 0;
     const open = Math.abs(velocity) > .45 ? velocity > 0 : drag.position > (expanded ? .65 : .35);
-    settle(event.type === "pointercancel" ? expanded : open, false, velocity);
+    settle(event.type === "pointercancel" ? expanded : open);
   }
   drag = null;
 }

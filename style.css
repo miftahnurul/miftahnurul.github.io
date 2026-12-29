@@ -639,7 +639,6 @@ strong { font-weight: 600; font-size: 1.15em; }
   .scroll-cue { bottom: env(safe-area-inset-bottom); }
 }
 @media (orientation: portrait), (max-width: 960px), (max-height: 530px) {
-  .stage:has(.open[aria-expanded="true"]) .scroll-cue { display: none; }
   .profile-next {
     display: inline-flex;
     align-items: center;
